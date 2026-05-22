@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Sat May 16 21:07:15 2026 as: nmap -sV -sC -&#45;top-ports 100 -T4 -&#45;open -oX /srv/http/hackhathon/scan_results/scan_20260516_210715.xml -&#45;host-timeout 30s 10.16.59.110 -->
+<nmaprun scanner="nmap" args="nmap -sV -sC -&#45;top-ports 100 -T4 -&#45;open -oX /srv/http/hackhathon/scan_results/scan_20260516_210715.xml -&#45;host-timeout 30s 10.16.59.110" start="1778954835" startstr="Sat May 16 21:07:15 2026" version="7.99" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="100" services="7,9,13,21-23,25-26,37,53,79-81,88,106,110-111,113,119,135,139,143-144,179,199,389,427,443-445,465,513-515,543-544,548,554,587,631,646,873,990,993,995,1025-1029,1110,1433,1720,1723,1755,1900,2000-2001,2049,2121,2717,3000,3128,3306,3389,3986,4899,5000,5009,5051,5060,5101,5190,5357,5432,5631,5666,5800,5900,6000-6001,6646,7070,8000,8008-8009,8080-8081,8443,8888,9100,9999-10000,32768,49152-49157"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="unknown-response" reason_ttl="0"/>
+<address addr="10.16.59.110" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1778954836" endtime="1778954842"><status state="up" reason="syn-ack" reason_ttl="0"/>
+<address addr="10.16.59.110" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+<ports><extraports state="closed" count="97">
+<extrareasons reason="conn-refused" count="97" proto="tcp" ports="7,9,13,21-23,25-26,37,53,79,81,88,106,110-111,113,119,135,139,143-144,179,199,389,427,443-445,465,513-515,543-544,548,554,587,631,646,873,990,993,995,1025-1029,1110,1433,1720,1723,1755,1900,2000-2001,2049,2121,2717,3000,3128,3389,3986,4899,5009,5051,5060,5101,5190,5357,5432,5631,5666,5800,5900,6000-6001,6646,7070,8000,8008-8009,8080-8081,8443,8888,9100,9999-10000,32768,49152-49157"/>
+</extraports>
+<port protocol="tcp" portid="80"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" product="Apache httpd" version="2.4.67" extrainfo="(Unix) PHP/8.5.6" method="probed" conf="10"><cpe>cpe:/a:apache:http_server:2.4.67</cpe></service><script id="http-title" output="Index of /"><elem key="title">Index of /</elem>
+</script><script id="http-methods" output="&#xa;  Potentially risky methods: TRACE"><table key="Potentially risky methods">
+<elem>TRACE</elem>
+</table>
+</script><script id="http-server-header" output="Apache/2.4.67 (Unix) PHP/8.5.6"><elem>Apache/2.4.67 (Unix) PHP/8.5.6</elem>
+</script><script id="http-ls" output="Volume /&#xa;SIZE  TIME              FILENAME&#xa;3.8K  2026-05-13 02:27  clubs_yedek.sql&#xa;-     2026-05-16 20:47  hackhathon/&#xa;-     2026-05-16 20:47  hackhathon/analyzer/&#xa;3.3K  2026-05-16 21:01  hackhathon/app.py&#xa;-     2026-05-16 20:55  hackhathon/pcap_files/&#xa;-     2026-05-16 21:07  hackhathon/scan_results/&#xa;-     2026-05-16 20:47  hackhathon/static/&#xa;-     2026-05-16 20:46  hackhathon/templates/&#xa;-     2026-05-09 09:13  uni-kulup-sitesi/&#xa;&#xa;"><table key="volumes">
+<table>
+<elem key="volume">/</elem>
+<table key="files">
+<table>
+<elem key="time">2026-05-13 02:27</elem>
+<elem key="filename">clubs_yedek.sql</elem>
+<elem key="size">3.8K</elem>
+</table>
+<table>
+<elem key="time">2026-05-16 20:47</elem>
+<elem key="filename">hackhathon/</elem>
+<elem key="size">-</elem>
+</table>
+<table>
+<elem key="time">2026-05-16 20:47</elem>
+<elem key="filename">hackhathon/analyzer/</elem>
+<elem key="size">-</elem>
+</table>
+<table>
+<elem key="time">2026-05-16 21:01</elem>
+<elem key="filename">hackhathon/app.py</elem>
+<elem key="size">3.3K</elem>
+</table>
+<table>
+<elem key="time">2026-05-16 20:55</elem>
+<elem key="filename">hackhathon/pcap_files/</elem>
+<elem key="size">-</elem>
+</table>
+<table>
+<elem key="time">2026-05-16 21:07</elem>
+<elem key="filename">hackhathon/scan_results/</elem>
+<elem key="size">-</elem>
+</table>
+<table>
+<elem key="time">2026-05-16 20:47</elem>
+<elem key="filename">hackhathon/static/</elem>
+<elem key="size">-</elem>
+</table>
+<table>
+<elem key="time">2026-05-16 20:46</elem>
+<elem key="filename">hackhathon/templates/</elem>
+<elem key="size">-</elem>
+</table>
+<table>
+<elem key="time">2026-05-09 09:13</elem>
+<elem key="filename">uni-kulup-sitesi/</elem>
+<elem key="size">-</elem>
+</table>
+</table>
+</table>
+</table>
+<table key="total">
+<elem key="bytes">7100</elem>
+<elem key="files">9</elem>
+</table>
+</script></port>
+<port protocol="tcp" portid="3306"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="mysql" product="MariaDB" version="10.3.23 or earlier" extrainfo="unauthorized" method="probed" conf="10"><cpe>cpe:/a:mariadb:mariadb</cpe></service></port>
+<port protocol="tcp" portid="5000"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" product="Werkzeug httpd" version="3.1.8" extrainfo="Python 3.14.5" method="probed" conf="10"><cpe>cpe:/a:python:python:3.14.5</cpe></service><script id="http-server-header" output="Werkzeug/3.1.8 Python/3.14.5"><elem>Werkzeug/3.1.8 Python/3.14.5</elem>
+</script><script id="http-title" output="\xF0\x9F\x9B\xA1\xEF\xB8\x8F CyberShield Agent - A\xC4\x9F G\xC3\xBCvenlik Merkezi"><elem key="title">\xF0\x9F\x9B\xA1\xEF\xB8\x8F CyberShield Agent - A\xC4\x9F G\xC3\xBCvenlik Merkezi</elem>
+</script></port>
+</ports>
+<times srtt="62" rttvar="58" to="100000"/>
+</host>
+<runstats><finished time="1778954842" timestr="Sat May 16 21:07:22 2026" summary="Nmap done at Sat May 16 21:07:22 2026; 1 IP address (1 host up) scanned in 6.72 seconds" elapsed="6.72" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>

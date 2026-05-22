@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Belediye Akıllı Şehir Siber Güvenlik Merkezi - Public Wi-Fi, Kamera, IoT İzleme">
+    <title>🏛️ Akıllı Şehir Güvenlik Merkezi</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header-inner">
+        <div class="logo">
+            <div class="logo-icon">🏛️</div>
+            <span>Akıllı Şehir <span style="color:var(--accent-cyan)">Güvenlik Merkezi</span></span>
+        </div>
+        <div class="header-status">
+            <div class="status-badge"><span class="status-dot"></span> Sistem Aktif</div>
+            <span style="font-size:.8rem;color:var(--text-muted)" id="clock"></span>
+        </div>
+    </div>
+</header>
+
+<main class="main">
+    <!-- STATS -->
+    <div class="stats-grid">
+        <div class="stat-card fade-in">
+            <div class="stat-label">📶 PUBLIC WI-FI</div>
+            <div class="stat-value" id="statWifi">-</div>
+            <div class="stat-sub" id="statWifiSub">Ağ Kapasitesi</div>
+        </div>
+        <div class="stat-card fade-in" style="animation-delay:.1s">
+            <div class="stat-label">📹 KAMERALAR</div>
+            <div class="stat-value" id="statCam">-</div>
+            <div class="stat-sub">Akıllı kamera</div>
+        </div>
+        <div class="stat-card fade-in" style="animation-delay:.2s">
+            <div class="stat-label">🌡️ IoT SENSÖRLER</div>
+            <div class="stat-value" id="statIot">-</div>
+            <div class="stat-sub" id="statIotSub">Bağlı sensör</div>
+        </div>
+        <div class="stat-card fade-in" style="animation-delay:.3s">
+            <div class="stat-label">⚠️ UYARILAR</div>
+            <div class="stat-value" id="statAlerts">0</div>
+            <div class="stat-sub" id="statAlertSub">-</div>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="tabs">
+        <button class="tab active" onclick="switchTab('zones')" id="tabZones">🏙️ Bölge İzleme</button>
+        <button class="tab" onclick="switchTab('alerts')" id="tabAlerts">⚠️ Uyarılar</button>
+        <button class="tab" onclick="switchTab('wifi')" id="tabWifi">📶 Wi-Fi Ağları</button>
+        <button class="tab" onclick="switchTab('logs')" id="tabLogs">📋 Sistem Logları</button>
+        <button class="tab" onclick="switchTab('scan')" id="tabScan">🔍 Zafiyet Tarama</button>
+        <button class="tab" onclick="switchTab('pcap')" id="tabPcap">🧠 Tehdit Öğrenme</button>
+    </div>
+
+    <!-- TAB: BÖLGE İZLEME -->
+    <div id="panelZones">
+        <div class="two-col">
+            <div>
+                <!-- Altyapı Bölgeleri -->
+                <div class="section">
+                    <div class="section-header">
+                        <div class="section-title">🏙️ Altyapı Bölgeleri</div>
+                        <div style="display:flex; gap:0.5rem">
+                            <button class="btn btn-outline btn-sm" onclick="clearAlerts()" id="btnClear">🗑️ Temizle</button>
+                            <button class="btn btn-primary btn-sm" onclick="loadDashboard()" id="btnRefresh">🔄 Tara</button>
+                        </div>
+                    </div>
+                    <div class="section-body">
+                        <div id="zoneList"><div class="loading"><div class="spinner"></div><div class="loading-text">Bölgeler taranıyor...</div></div></div>
+                    </div>
+                </div>
+
+                <!-- HTTP TRAFİK ANALİZİ GRAFİKLERİ -->
+                <div class="section" id="sectionHttpStats" style="display:none">
+                    <div class="section-header"><div class="section-title">📊 HTTP Trafik Analizi</div></div>
+                    <div class="section-body">
+                        <h4 style="font-size:.8rem;color:var(--text-muted);margin-bottom:.5rem;text-transform:uppercase;letter-spacing:1px">Status Kodları</h4>
+                        <div class="bar-chart" id="statusChart"></div>
+                        <h4 style="font-size:.8rem;color:var(--text-muted);margin:1.5rem 0 .5rem;text-transform:uppercase;letter-spacing:1px">HTTP Metodları</h4>
+                        <div class="bar-chart" id="methodChart"></div>
+                    </div>
+                </div>
+
+                <!-- EN AKTİF IP ADRESLERİ (HTTP Trafik Analizi Altı) -->
+                <div class="section" id="sectionIPs" style="display:none">
+                    <div class="section-header"><div class="section-title">🌐 En Aktif IP Adresleri</div></div>
+                    <div class="section-body">
+                        <table class="data-table" id="ipTable">
+                            <thead><tr><th>IP Adresi</th><th>İstek Sayısı</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            
+            <div>
+                <!-- Son Loglar -->
+                <div class="section">
+                    <div class="section-header"><div class="section-title">🕐 Son Aktivite</div></div>
+                    <div class="section-body">
+                        <div class="terminal" id="lastLogs" style="max-height:220px">Tarama bekleniyor...</div>
+                    </div>
+                </div>
+                <!-- Açık Portlar -->
+                <div class="section" id="sectionPorts" style="display:none">
+                    <div class="section-header"><div class="section-title">🌐 Açık Portlar</div></div>
+                    <div class="section-body">
+                        <table class="data-table" id="portTable">
+                            <thead><tr><th>Protokol</th><th>Adres:Port</th><th>Durum</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- İKİNCİ SATIR: ŞÜPHELİ İSTEKLER & YOLLAR -->
+        <div class="two-col" style="margin-top:1.5rem">
+            <div class="section" id="sectionSuspicious" style="display:none">
+                <div class="section-header"><div class="section-title">🚨 Şüpheli HTTP İstekleri</div></div>
+                <div class="section-body">
+                    <table class="data-table" id="suspiciousTable">
+                        <thead><tr><th>IP</th><th>Method</th><th>Yol</th><th>Saldırı Tipi</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+            
+            <div class="section" id="sectionPaths" style="display:none">
+                <div class="section-header"><div class="section-title">📂 En Çok İstenen Yollar</div></div>
+                <div class="section-body">
+                    <table class="data-table" id="pathTable">
+                        <thead><tr><th>Yol</th><th>İstek</th></tr></thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB: UYARILAR -->
+    <div id="panelAlerts" style="display:none">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">⚠️ Güvenlik Uyarıları</div>
+                <span style="font-size:.8rem;color:var(--text-muted)" id="alertCount"></span>
+            </div>
+            <div class="section-body"><div class="alert-list" id="alertList">
+                <div class="empty-state"><div class="empty-state-icon">🔍</div><div class="empty-state-text">Tarama yapılmadı.</div></div>
+            </div></div>
+        </div>
+    </div>
+
+    <!-- TAB: WI-FI AĞLARI -->
+    <div id="panelWifi" style="display:none">
+        <div class="section">
+            <div class="section-header"><div class="section-title">📶 Çevredeki Wi-Fi Ağları</div></div>
+            <div class="section-body">
+                <table class="data-table" id="wifiTable">
+                    <thead><tr><th>SSID</th><th>BSSID</th><th>Sinyal</th><th>Kanal</th><th>Şifreleme</th><th>Durum</th></tr></thead>
+                    <tbody></tbody>
+                </table>
+            </div>
+        </div>
+        <div class="two-col">
+            <div class="section">
+                <div class="section-header"><div class="section-title">📊 Wi-Fi İstatistikleri</div></div>
+                <div class="section-body">
+                    <table class="data-table" id="wifiStatsTable"><tbody></tbody></table>
+                </div>
+            </div>
+            <div class="section">
+                <div class="section-header"><div class="section-title">🔒 Güvenlik Önerileri</div></div>
+                <div class="section-body" id="wifiAdvice">
+                    <div class="recommendation-item">🔐 Tüm public AP'lerde WPA3 kullan</div>
+                    <div class="recommendation-item">📡 802.11w (PMF) aktifleştir - deauth koruması</div>
+                    <div class="recommendation-item">🔍 WIDS/WIPS ile sahte AP tespiti yap</div>
+                    <div class="recommendation-item">🌐 Client isolation zorunlu</div>
+                    <div class="recommendation-item">📋 Captive portal ile kullanıcı kaydı tut</div>
+                    <div class="recommendation-item">🚫 Altyapı VLAN'ını kullanıcı ağından ayır</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB: SİSTEM LOGLARI -->
+    <div id="panelLogs" style="display:none">
+        <div class="section">
+            <div class="section-header">
+                <div class="section-title">📋 Sistem Log Analizi</div>
+                <div style="display:flex;gap:.5rem">
+                    <button class="btn btn-ghost btn-sm" onclick="loadRawLog('journal')">Journal</button>
+                    <button class="btn btn-ghost btn-sm" onclick="loadRawLog('httpd_access')">HTTP</button>
+                    <button class="btn btn-ghost btn-sm" onclick="loadRawLog('httpd_error')">Hatalar</button>
+                    <button class="btn btn-ghost btn-sm" onclick="loadRawLog('mariadb')">Veritabanı</button>
+                </div>
+            </div>
+            <div class="section-body">
+                <div class="terminal" id="rawLogOutput" style="max-height:500px">Log kaynağı seçin...</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB: ZAFİYET TARAMA -->
+    <div id="panelScan" style="display:none">
+        <div class="section">
+            <div class="section-header"><div class="section-title">🔍 Nmap Zafiyet Taraması</div></div>
+            <div class="section-body">
+                <div class="scan-input-group">
+                    <input class="scan-input" id="scanTarget" placeholder="Hedef IP (ör: 10.10.1.1)" value="127.0.0.1">
+                    <button class="btn btn-primary" onclick="runScan()" id="btnScan">🚀 Taramayı Başlat</button>
+                </div>
+                <div class="terminal" id="scanOutput">$ Belediye altyapı ağında zafiyet taraması yapın.
+⚠️ Sadece özel ağ (private) IP adresleri taranabilir.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- TAB: TEHDİT ÖĞRENME (PCAP UPLOAD) -->
+    <div id="panelPcap" style="display:none">
+        <div class="section">
+            <div class="section-header"><div class="section-title">🧠 PCAP ile Tehdit Öğrenme</div></div>
+            <div class="section-body">
+
+                <!-- Drag-and-drop yükleme alanı -->
+                <div id="pcapDropZone" onclick="document.getElementById('pcapFileInput').click()"
+                     style="border: 2px dashed var(--accent-cyan); border-radius: 12px; padding: 2.5rem 2rem;
+                            text-align: center; cursor: pointer; transition: background .2s; margin-bottom: 1.5rem;
+                            background: rgba(0,230,255,.04);">
+                    <div style="font-size: 2.5rem; margin-bottom: .75rem;">📂</div>
+                    <div style="color: var(--accent-cyan); font-weight: 600; font-size: 1rem; margin-bottom: .4rem;">
+                        Dosyayı buraya sürükle veya tıkla
+                    </div>
+                    <div style="color: var(--text-muted); font-size: .82rem;">
+                        .pcap · .pcapng formatları desteklenmektedir
+                    </div>
+                    <input type="file" id="pcapFileInput" accept=".pcap,.pcapng" style="display:none"
+                           onchange="handlePcapFile(this.files[0])">
+                </div>
+
+                <!-- Seçilen dosya bilgisi + analiz butonu -->
+                <div id="pcapFileInfo" style="display:none; align-items:center; gap:1rem;
+                                              background: rgba(255,255,255,.04); border-radius:8px;
+                                              padding:.9rem 1.2rem; margin-bottom:1.5rem;">
+                    <span style="font-size:1.4rem">📄</span>
+                    <div style="flex:1">
+                        <div id="pcapFileName" style="font-weight:600; font-size:.9rem"></div>
+                        <div id="pcapFileSize" style="color:var(--text-muted); font-size:.78rem"></div>
+                    </div>
+                    <button class="btn btn-primary" onclick="uploadAndLearnPcap()" id="btnLearn">
+                        🚀 Analiz Et &amp; Öğren
+                    </button>
+                </div>
+
+                <!-- Analiz sonuçları -->
+                <div class="two-col" id="pcapResults" style="display:none; margin-bottom: 1rem;">
+                    <div>
+                        <h4 style="color:var(--accent-cyan);margin-bottom:1rem;font-size:.9rem;text-transform:uppercase;letter-spacing:1px">📦 Paket Analizi</h4>
+                        <table class="data-table" id="pcapStatsTable"><tbody></tbody></table>
+                    </div>
+                    <div>
+                        <h4 style="color:var(--accent-red);margin-bottom:1rem;font-size:.9rem;text-transform:uppercase;letter-spacing:1px">🚨 Öğrenilen Tehdit Örüntüleri</h4>
+                        <div class="alert-list" id="pcapAlerts"></div>
+                    </div>
+                </div>
+
+                <div class="terminal" id="pcapOutput">$ .pcap veya .pcapng dosyanı yükle — sistem tehditleri otomatik öğrenecek.</div>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ZONE DETAIL MODAL -->
+<div id="zoneModal" class="modal-overlay" style="display:none" onclick="if(event.target===this)closeZoneModal()">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3 id="modalZoneTitle">Bölge Detayı</h3>
+            <button class="btn btn-primary btn-sm" onclick="closeZoneModal()">Kapat</button>
+        </div>
+        <div class="modal-body">
+            <div id="modalZoneInfo" style="margin-bottom: 1.5rem; font-size: 0.9rem; color: var(--text-muted);"></div>
+            <h4 style="color:var(--accent-red); margin-bottom:1rem; font-size:.9rem; text-transform:uppercase; letter-spacing:1px">🚨 Bölgeye Özel Güvenlik Uyarıları</h4>
+            <div class="alert-list" id="modalZoneAlerts"></div>
+        </div>
+    </div>
+</div>
+
+<script src="/static/js/app.js"></script>
+</body>
+</html>

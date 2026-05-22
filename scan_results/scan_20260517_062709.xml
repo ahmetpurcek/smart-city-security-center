@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.99 scan initiated Sun May 17 06:27:09 2026 as: nmap -sV -sC -&#45;top-ports 100 -T4 -&#45;open -oX /srv/http/hackhathon/scan_results/scan_20260517_062709.xml -&#45;host-timeout 30s 127.0.0.1 -->
+<nmaprun scanner="nmap" args="nmap -sV -sC -&#45;top-ports 100 -T4 -&#45;open -oX /srv/http/hackhathon/scan_results/scan_20260517_062709.xml -&#45;host-timeout 30s 127.0.0.1" start="1778988429" startstr="Sun May 17 06:27:09 2026" version="7.99" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="100" services="7,9,13,21-23,25-26,37,53,79-81,88,106,110-111,113,119,135,139,143-144,179,199,389,427,443-445,465,513-515,543-544,548,554,587,631,646,873,990,993,995,1025-1029,1110,1433,1720,1723,1755,1900,2000-2001,2049,2121,2717,3000,3128,3306,3389,3986,4899,5000,5009,5051,5060,5101,5190,5357,5432,5631,5666,5800,5900,6000-6001,6646,7070,8000,8008-8009,8080-8081,8443,8888,9100,9999-10000,32768,49152-49157"/>
+<verbose level="0"/>
+<debugging level="0"/>
+<hosthint><status state="up" reason="unknown-response" reason_ttl="0"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames>
+</hostnames>
+</hosthint>
+<host starttime="1778988429" endtime="1778988436"><status state="up" reason="conn-refused" reason_ttl="0"/>
+<address addr="127.0.0.1" addrtype="ipv4"/>
+<hostnames>
+<hostname name="localhost" type="PTR"/>
+</hostnames>
+<ports><extraports state="closed" count="98">
+<extrareasons reason="conn-refused" count="98" proto="tcp" ports="7,9,13,21-23,25-26,37,53,79-81,88,106,110-111,113,119,135,139,143-144,179,199,389,427,443-445,465,513-515,543-544,548,554,587,631,646,873,990,993,995,1025-1029,1110,1433,1720,1723,1755,1900,2000-2001,2049,2121,2717,3000,3128,3389,3986,4899,5009,5051,5060,5101,5190,5357,5432,5631,5666,5800,5900,6000-6001,6646,7070,8000,8008-8009,8080-8081,8443,8888,9100,9999-10000,32768,49152-49157"/>
+</extraports>
+<port protocol="tcp" portid="3306"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="mysql" product="MariaDB" version="12.2.2" method="probed" conf="10"><cpe>cpe:/a:mariadb:mariadb:12.2.2</cpe></service><script id="mysql-info" output="&#xa;  Protocol: 10&#xa;  Version: 12.2.2-MariaDB&#xa;  Thread ID: 44&#xa;  Capabilities flags: 65534&#xa;  Some Capabilities: ConnectWithDatabase, ODBCClient, Support41Auth, IgnoreSigpipes, Speaks41ProtocolOld, SupportsTransactions, SupportsCompression, DontAllowDatabaseTableColumn, InteractiveClient, LongColumnFlag, Speaks41ProtocolNew, IgnoreSpaceBeforeParenthesis, FoundRows, SupportsLoadDataLocal, SwitchToSSLAfterHandshake, SupportsMultipleResults, SupportsMultipleStatments, SupportsAuthPlugins&#xa;  Status: Autocommit&#xa;  Salt: v7M]j|Sj:!4#RT.&amp;t:cb&#xa;  Auth Plugin Name: mysql_native_password"><elem key="Protocol">10</elem>
+<elem key="Version">12.2.2-MariaDB</elem>
+<elem key="Thread ID">44</elem>
+<elem key="Capabilities flags">65534</elem>
+<table key="Some Capabilities">
+<elem>ConnectWithDatabase</elem>
+<elem>ODBCClient</elem>
+<elem>Support41Auth</elem>
+<elem>IgnoreSigpipes</elem>
+<elem>Speaks41ProtocolOld</elem>
+<elem>SupportsTransactions</elem>
+<elem>SupportsCompression</elem>
+<elem>DontAllowDatabaseTableColumn</elem>
+<elem>InteractiveClient</elem>
+<elem>LongColumnFlag</elem>
+<elem>Speaks41ProtocolNew</elem>
+<elem>IgnoreSpaceBeforeParenthesis</elem>
+<elem>FoundRows</elem>
+<elem>SupportsLoadDataLocal</elem>
+<elem>SwitchToSSLAfterHandshake</elem>
+<elem>SupportsMultipleResults</elem>
+<elem>SupportsMultipleStatments</elem>
+<elem>SupportsAuthPlugins</elem>
+</table>
+<elem key="Status">Autocommit</elem>
+<elem key="Salt">v7M]j|Sj:!4#RT.&amp;t:cb</elem>
+<elem key="Auth Plugin Name">mysql_native_password</elem>
+</script><script id="ssl-cert" output="Subject: commonName=MariaDB Server&#xa;Not valid before: 2026-05-16T15:16:46&#xa;Not valid after:  2036-05-13T15:16:46"><table key="subject">
+<elem key="commonName">MariaDB Server</elem>
+</table>
+<table key="issuer">
+<elem key="commonName">MariaDB Server</elem>
+</table>
+<table key="pubkey">
+<elem key="type">rsa</elem>
+<elem key="bits">4096</elem>
+<elem key="modulus">C120EE6A6568115A3B10E63A0C31FA9D375ED4635227545DF26DB90D8540B97760B65E3C7B781A142ACA74C7DE6DCF9F58149055DFB6D55AD3270C4C82497AECCE436E577F4B8396BA1B16503CC2F2D20BC49CFCC5D8F1E530AAE4E52B2BF06DA4508C0CAE17A68E71C1FD08B555A3DE537F9051CEA7C1D001B393F9905D212F0B44B2BC6B257921895525724932D7EB90729A9493373EE3B72CA5176B637EB11310816D0CDA8A74D152FCD2BDEAD121F50C5845F8EC7433CBD2A97223B13E6481D496099A857E109C9540AAC05072AB94AF75B9280EA9C5A5D94DFE4A22884C85EDACCCF525D28BB9332DDB9E19B64E97067522133E63F5011892A36E80BD8E0DE43D3A7E6B8933C926D90532ED80940011946B6860AD4BCC6CCB63971358AA9B9E64DEE86804781C26EBB539BCD9295F391E0E3FC64B2A3461EFD3D3C738FC43988C266BF82FD0C872291B0AF519F1FAE552F748AB97ED823B74CB867B1D7653EF75E39232D65F30BB3945A3714BE73F26BB89BED3BDA339C719D71873CA343B46EA343699975B2A8818B46D8D4147DE6A52F4C42D0C9452B26B3FDD2B2CBE8C6F6D9DB40DF80D4D55D402FAA4F02D09D881553CFB5043E3A2CA00882A3AD88C212318AEE10B85C2B965BAFC035F76957081B9E1BD2ED64EEE22B61FC4DF4FEAD0ED800BEEAD1B82053C6FFB7459CD38778E1EB7F7C939CA64F0623DFFC8BF</elem>
+<elem key="exponent">65537</elem>
+</table>
+<elem key="sig_algo">sha256WithRSAEncryption</elem>
+<table key="validity">
+<elem key="notBefore">2026-05-16T15:16:46</elem>
+<elem key="notAfter">2036-05-13T15:16:46</elem>
+</table>
+<elem key="md5">33f09ebdcf3c28933d86b5f2707a758c</elem>
+<elem key="sha1">2280ce8a33b5c6e97a117a54b8eba8da360ff1a2</elem>
+<elem key="sha256">b45d80b722293f045f2b2bb4278c61d6ae86c456b294657dbaf7cde5388adff7</elem>
+<elem key="pem">-&#45;&#45;&#45;&#45;BEGIN CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;MIIEqzCCApOgAwIBAgIBADANBgkqhkiG9w0BAQsFADAZMRcwFQYDVQQDDA5NYXJp&#xa;YURCIFNlcnZlcjAeFw0yNjA1MTYxNTE2NDZaFw0zNjA1MTMxNTE2NDZaMBkxFzAV&#xa;BgNVBAMMDk1hcmlhREIgU2VydmVyMIICIjANBgkqhkiG9w0BAQEFAAOCAg8AMIIC&#xa;CgKCAgEAwSDuamVoEVo7EOY6DDH6nTde1GNSJ1Rd8m25DYVAuXdgtl48e3gaFCrK&#xa;dMfebc+fWBSQVd+21VrTJwxMgkl67M5Dbld/S4OWuhsWUDzC8tILxJz8xdjx5TCq&#xa;5OUrK/BtpFCMDK4Xpo5xwf0ItVWj3lN/kFHOp8HQAbOT+ZBdIS8LRLK8ayV5IYlV&#xa;JXJJMtfrkHKalJM3PuO3LKUXa2N+sRMQgW0M2op00VL80r3q0SH1DFhF+Ox0M8vS&#xa;qXIjsT5kgdSWCZqFfhCclUCqwFByq5SvdbkoDqnFpdlN/koiiEyF7azM9SXSi7kz&#xa;LdueGbZOlwZ1IhM+Y/UBGJKjboC9jg3kPTp+a4kzySbZBTLtgJQAEZRraGCtS8xs&#xa;y2OXE1iqm55k3uhoBHgcJuu1ObzZKV85Hg4/xksqNGHv09PHOPxDmIwma/gv0Mhy&#xa;KRsK9Rnx+uVS90irl+2CO3TLhnsddlPvdeOSMtZfMLs5RaNxS+c/JruJvtO9oznH&#xa;GdcYc8o0O0bqNDaZl1sqiBi0bY1BR95qUvTELQyUUrJrP90rLL6Mb22dtA34DU1V&#xa;1AL6pPAtCdiBVTz7UEPjosoAiCo62IwhIxiu4QuFwrlluvwDX3aVcIG54b0u1k7u&#xa;IrYfxN9P6tDtgAvurRuCBTxv+3RZzTh3jh6398k5ymTwYj3/yL8CAwEAATANBgkq&#xa;hkiG9w0BAQsFAAOCAgEAor3kL062q2T0WaxcCTkFR8ZflURvF+wTUKNpxC5UZwGB&#xa;gORgQ2p59s7sWxjaPMN88Fvv7ec/cM/YCG6Ja2P1jwbXIPWt2F1oq/JG0Q18aaM0&#xa;vrLnLLOOZYFy/G/n7gZwjlz3+IZHBU1L1Rg5MvJt4bt7aCl9HEoRIp1eG6i6Bx80&#xa;YPDvbcHOetR66AtfMVuDeoJ0ZLrWP63+i+gLArZ/9hrLmb6rl+qlQ9nWYPtqH8tC&#xa;DBrxtdQ0M/14/kkD7R8CqBUP9DU4yCIx65vcDT31QbcCcXvD1Q+OYIUrigVYJ1CA&#xa;EzgODzgig1rZvjLgdkj+PZLtV3rk9uOtLKaH3aYmKFgUS3QzaesrPRrOmIuGqebT&#xa;mHsXBHbwjy/v24uj/1BRLexLCOfj2Olnrf4LPPXTXlK+SQus4//AcUpiiA5Fd/Qy&#xa;E+LYIGPSy3UHsUr2Dl7OsoXP0+wvU6TkdVHpsPAhp17dBPdVbkev4i2VEkiJs514&#xa;/Hij3ZG2WWy988slF2YzOhdi/J4nzHJfgfto5G74kYKhDtHn6HNVgJSm3AEyPt2m&#xa;fkuOmCd+8mj0XcoYB+oCtN6ful3CWV/OQQ5GJBFWuPTYR+RymZmEb//LvWHM8q5D&#xa;2oi6oIot1LW3ht7A/NstZRdR1kRGoMaYKet7nPLTlYh156nCM6wNkZCx0C91r6U=&#xa;-&#45;&#45;&#45;&#45;END CERTIFICATE-&#45;&#45;&#45;&#45;&#xa;</elem>
+</script><script id="ssl-date" output="TLS randomness does not represent time"></script></port>
+<port protocol="tcp" portid="5000"><state state="open" reason="syn-ack" reason_ttl="0"/><service name="http" product="Werkzeug httpd" version="3.1.8" extrainfo="Python 3.14.5" method="probed" conf="10"><cpe>cpe:/a:python:python:3.14.5</cpe></service><script id="http-title" output="\xF0\x9F\x8F\x9B\xEF\xB8\x8F Ak\xC4\xB1ll\xC4\xB1 \xC5\x9Eehir G\xC3\xBCvenlik Merkezi"><elem key="title">\xF0\x9F\x8F\x9B\xEF\xB8\x8F Ak\xC4\xB1ll\xC4\xB1 \xC5\x9Eehir G\xC3\xBCvenlik Merkezi</elem>
+</script><script id="http-server-header" output="Werkzeug/3.1.8 Python/3.14.5"><elem>Werkzeug/3.1.8 Python/3.14.5</elem>
+</script></port>
+</ports>
+<times srtt="23" rttvar="23" to="100000"/>
+</host>
+<runstats><finished time="1778988436" timestr="Sun May 17 06:27:16 2026" summary="Nmap done at Sun May 17 06:27:16 2026; 1 IP address (1 host up) scanned in 7.32 seconds" elapsed="7.32" exit="success"/><hosts up="1" down="0" total="1"/>
+</runstats>
+</nmaprun>
